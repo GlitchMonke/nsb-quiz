@@ -1,1 +1,605 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NSB Science Quiz</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#667eea 0,#764ba2 100%);min-height:100vh;padding:20px}.container{max-width:1000px;margin:0 auto}header{background:linear-gradient(135deg,#667eea 0,#764ba2 100%);color:#fff;padding:2rem;text-align:center;border-radius:12px;margin-bottom:2rem;box-shadow:0 4px 6px rgba(0,0,0,.1)}header h1{font-size:2.5rem;margin-bottom:.5rem}.tabs{display:flex;gap:1rem;margin-bottom:2rem;justify-content:center}.tab-btn{padding:.75rem 1.5rem;font-size:1rem;border:none;border-radius:8px;background:#fff;color:#333;cursor:pointer;font-weight:500;transition:all .3s ease}.tab-btn:hover{transform:translateY(-2px)}.tab-btn.active{background:linear-gradient(135deg,#667eea 0,#764ba2 100%);color:#fff;box-shadow:0 4px 12px rgba(102,126,234,.4)}.tab-content{display:none}.tab-content.active{display:block}.learning-section,.quiz-section{background:#fff;border-radius:12px;padding:2rem;box-shadow:0 4px 12px rgba(0,0,0,.1)}.categories{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem}.category-btn{padding:.6rem 1.2rem;border:2px solid #ddd;border-radius:8px;background:#fff;cursor:pointer;transition:all .3s ease;font-weight:500}.category-btn:hover{border-color:#667eea;color:#667eea}.category-btn.selected{background:linear-gradient(135deg,#667eea 0,#764ba2 100%);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(102,126,234,.4)}.progress-bar{width:100%;height:8px;background:#f0f0f0;border-radius:4px;margin:1rem 0;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,#667eea 0,#764ba2 100%);transition:width .3s ease}.question-card{background:#fff;border-radius:12px;padding:2rem;margin-top:1.5rem;border:2px solid #f0f0f0}.question-type{display:inline-block;background:#f0f0f0;color:#667eea;padding:.4rem .8rem;border-radius:6px;font-size:.85rem;font-weight:600;margin-bottom:1rem}.question-text{font-size:1.4rem;color:#333;margin-bottom:1.5rem;line-height:1.6}.choices{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.5rem}.choice-btn{padding:1rem;border:2px solid #ddd;border-radius:8px;background:#fff;text-align:left;cursor:pointer;transition:all .3s ease;font-size:1rem}.choice-btn:hover:not(:disabled){border-color:#667eea;background:#f8f9ff}.choice-btn:disabled{cursor:not-allowed}.choice-btn.correct{border-color:#10b981;background:#f0fdf4;color:#10b981}.choice-btn.incorrect{border-color:#ef4444;background:#fef2f2;color:#ef4444}.explanation{padding:1.5rem;border-radius:8px;margin-bottom:1.5rem}.explanation.correct{background:#f0fdf4;border:2px solid #10b981;color:#065f46}.explanation.incorrect{background:#fef2f2;border:2px solid #ef4444;color:#7f1d1d}.short-answer-input{display:flex;gap:.75rem;margin-bottom:1.5rem}.short-answer-input input{flex:1;padding:.75rem;border:2px solid #ddd;border-radius:8px;font-size:1rem;transition:border-color .3s ease}.short-answer-input input:focus{outline:0;border-color:#667eea;box-shadow:0 0 8px rgba(102,126,234,.3)}.submit-btn{padding:.75rem 1.5rem;background:linear-gradient(135deg,#667eea 0,#764ba2 100%);color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;transition:all .3s ease}.submit-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(102,126,234,.4)}.next-btn{width:100%;padding:.75rem;background:linear-gradient(135deg,#667eea 0,#764ba2 100%);color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s ease}.next-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(102,126,234,.4)}.learning-guides{display:grid;gap:1rem}.guide-section{border:2px solid #e0e0e0;border-radius:12px;overflow:hidden}.guide-header{width:100%;padding:1.5rem;background:linear-gradient(135deg,#667eea 0,#764ba2 100%);color:#fff;border:none;cursor:pointer;font-size:1.1rem;text-align:left;font-weight:600;transition:all .3s ease}.guide-header:hover{transform:translateX(4px)}.guide-content{display:none;padding:1.5rem;background:#fff}.guide-content.active{display:block}.topic{margin-bottom:1rem;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden}.topic-header{padding:1rem;background:#f8f9ff;cursor:pointer;font-weight:600;color:#333;border:none;width:100%;text-align:left}.topic-header:hover{background:#f0f2ff}.topic-content{display:none;padding:1rem;color:#555;line-height:1.8}.topic-content.active{display:block}.score{color:#667eea;font-size:1.1rem;font-weight:600;margin:1rem 0}@media (max-width:768px){header h1{font-size:1.8rem}.question-text{font-size:1.1rem}}</style><script defer="defer" src="./static/js/main.093cde84.js"></script><link href="./static/css/main.2efa1ec1.css" rel="stylesheet"></head><body><div class="container"><header><h1>🔬 NSB Middle School Quiz</h1><p>National Science Bowl Questions</p></header><div class="tabs"><button class="tab-btn active" onclick='switchTab("quiz")'>📝 Quiz</button> <button class="tab-btn" onclick='switchTab("learning")'>📚 Learning</button></div><div id="quiz" class="tab-content active quiz-section"><h2>Category Filter</h2><div class="categories" id="categories"></div><div class="score" id="score">Score: 0 / 0</div><div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div><div id="question-container"></div></div><div id="learning" class="tab-content learning-section"><h2>📚 Learning Guides</h2><div class="learning-guides" id="learning-guides"></div></div></div><script>let allData=null,selectedCategories=new Set,filteredQuestions=[],currentQuestion=0,score=0,answered=!1;async function loadData(){const e=await fetch("/questions.json");allData=await e.json(),initializeQuiz(),initializeLearning()}function initializeQuiz(){const e=allData.metadata.categories;selectedCategories=new Set(e);const t=document.getElementById("categories");e.forEach(e=>{const n=document.createElement("button");n.className="category-btn selected",n.textContent=e,n.onclick=()=>toggleCategory(e,n),t.appendChild(n)}),updateQuestions()}function toggleCategory(e,t){selectedCategories.has(e)?(selectedCategories.delete(e),t.classList.remove("selected")):(selectedCategories.add(e),t.classList.add("selected")),currentQuestion=0,score=0,answered=!1,updateQuestions(),displayQuestion()}function updateQuestions(){filteredQuestions=allData.sampleQuestions.filter(e=>selectedCategories.has(e.category))}function displayQuestion(){if(0===filteredQuestions.length)return void(document.getElementById("question-container").innerHTML='<p style="text-align: center; color: #666; font-size: 1.1rem;">Please select at least one category!</p>');const e=filteredQuestions[currentQuestion],t=(currentQuestion+1)/filteredQuestions.length*100;document.getElementById("progress").style.width=t+"%",document.getElementById("score").textContent=`Score: ${score} / ${currentQuestion+(answered?1:0)}`;let n=`\n                <div class="question-card">\n                    <div class="question-type">${e.type}</div>\n                    <h3 class="question-text">${e.question}</h3>\n            `;if(e.choices?(n+='<div class="choices">',Object.entries(e.choices).forEach(([t,s])=>{e.correctAnswer;const o=answered&&t===e.correctAnswer;let i="choice-btn";answered&&o&&(i+=" correct"),n+=`<button class="${i}" ${answered?"disabled":""}\n                        onclick="answerQuestion('${t}')">${t}) ${s}</button>`}),n+="</div>"):answered||(n+='\n                        <div class="short-answer-input">\n                            <input type="text" id="answer-input" placeholder="Type your answer..." />\n                            <button class="submit-btn" onclick="submitAnswer()">Submit Answer</button>\n                        </div>\n                    '),answered){let t=!1;if(e.choices)t=userAnswer===e.correctAnswer;else{const n=e.correctAnswer.toUpperCase(),s=userAnswer.toUpperCase();t=s===n||n.includes(s)}n+=`<div class="explanation ${t?"correct":"incorrect"}">\n                    <h4>${t?"✅ Correct!":"❌ Incorrect"}</h4>\n                    ${!e.choices&&userAnswer?`<p><strong>Your Answer:</strong> ${userAnswer}</p>`:""}\n                    <p><strong>Correct Answer:</strong> ${e.correctAnswer}</p>\n                    <p><strong>Explanation:</strong> ${e.explanation||"Check the learning guide for more info."}</p>\n                    <p><strong>💡 Memory Tip:</strong> ${e.mnemonic||"Create your own memory trick!"}</p>\n                </div>`,currentQuestion<filteredQuestions.length-1?n+='<button class="next-btn" onclick="nextQuestion()">Next Question →</button>':n+='<button class="next-btn" onclick="restartQuiz()">Restart Quiz</button>'}n+="</div>",document.getElementById("question-container").innerHTML=n}function answerQuestion(e){answered||(answered=!0,userAnswer=e,e===filteredQuestions[currentQuestion].correctAnswer&&score++,displayQuestion())}function submitAnswer(){const e=document.getElementById("answer-input");if(!e.value.trim())return void alert("Please enter an answer!");answered=!0,userAnswer=e.value.trim();const t=filteredQuestions[currentQuestion].correctAnswer.toUpperCase(),n=userAnswer.toUpperCase();(n===t||t.includes(n))&&score++,displayQuestion()}function nextQuestion(){currentQuestion++,answered=!1,displayQuestion()}function restartQuiz(){currentQuestion=0,score=0,answered=!1,displayQuestion()}function initializeLearning(){const e=document.getElementById("learning-guides");allData.metadata.categories.forEach((t,n)=>{const s=allData.learningGuides[t];if(!s)return;const o=document.createElement("div");o.className="guide-section";const i=document.createElement("button");i.className="guide-header",i.textContent=t,i.onclick=()=>toggleGuide(o);const r=document.createElement("div");r.className="guide-content";let c=`<p style="font-style: italic; color: #666; margin-bottom: 1rem;">${s.description}</p>`;s.topics.forEach(e=>{c+=`\n                        <div class="topic">\n                            <button class="topic-header" onclick="toggleTopic(this)">▶ ${e.name}</button>\n                            <div class="topic-content">\n                                <p>${e.content}</p>\n                            </div>\n                        </div>\n                    `}),r.innerHTML=c,o.appendChild(i),o.appendChild(r),e.appendChild(o)})}function toggleGuide(e){e.querySelector(".guide-content").classList.toggle("active")}function toggleTopic(e){e.textContent="▶"===e.textContent?"▼":"▶",e.parentElement.querySelector(".topic-content").classList.toggle("active")}function switchTab(e){document.querySelectorAll(".tab-content").forEach(e=>e.classList.remove("active")),document.querySelectorAll(".tab-btn").forEach(e=>e.classList.remove("active")),document.getElementById(e).classList.add("active"),event.target.classList.add("active")}loadData()</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSB Science Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .quiz-section, .learning-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .category-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .category-btn.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+            border: 2px solid #f0f0f0;
+        }
+
+        .question-type {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #667eea;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .choice-btn {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .choice-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .choice-btn.correct {
+            border-color: #10b981;
+            background: #f0fdf4;
+            color: #10b981;
+        }
+
+        .choice-btn.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        .explanation {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .explanation.correct {
+            background: #f0fdf4;
+            border: 2px solid #10b981;
+            color: #065f46;
+        }
+
+        .explanation.incorrect {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+            color: #7f1d1d;
+        }
+
+        .short-answer-input {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .short-answer-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .short-answer-input input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .learning-guides {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .guide-section {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .guide-header {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-align: left;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .guide-header:hover {
+            transform: translateX(4px);
+        }
+
+        .guide-content {
+            display: none;
+            padding: 1.5rem;
+            background: white;
+        }
+
+        .guide-content.active {
+            display: block;
+        }
+
+        .topic {
+            margin-bottom: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .topic-header {
+            padding: 1rem;
+            background: #f8f9ff;
+            cursor: pointer;
+            font-weight: 600;
+            color: #333;
+            border: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .topic-header:hover {
+            background: #f0f2ff;
+        }
+
+        .topic-content {
+            display: none;
+            padding: 1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .topic-content.active {
+            display: block;
+        }
+
+        .score {
+            color: #667eea;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔬 NSB Middle School Quiz</h1>
+            <p>National Science Bowl Questions</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('quiz')">📝 Quiz</button>
+            <button class="tab-btn" onclick="switchTab('learning')">📚 Learning</button>
+        </div>
+
+        <div id="quiz" class="tab-content active quiz-section">
+            <h2>Category Filter</h2>
+            <div class="categories" id="categories"></div>
+            <div class="score" id="score">Score: 0 / 0</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress" style="width: 0%"></div>
+            </div>
+            <div id="question-container"></div>
+        </div>
+
+        <div id="learning" class="tab-content learning-section">
+            <h2>📚 Learning Guides</h2>
+            <div class="learning-guides" id="learning-guides"></div>
+        </div>
+    </div>
+
+    <script>
+        let allData = null;
+        let selectedCategories = new Set();
+        let filteredQuestions = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        async function loadData() {
+            const response = await fetch(window.location.pathname.includes('/nsb-quiz/') ? '/nsb-quiz/questions.json' : '/questions.json');
+            allData = await response.json();
+            initializeQuiz();
+            initializeLearning();
+        }
+
+        function initializeQuiz() {
+            const categories = allData.metadata.categories;
+            selectedCategories = new Set(categories);
+
+            const categoriesDiv = document.getElementById('categories');
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = 'category-btn selected';
+                btn.textContent = cat;
+                btn.onclick = () => toggleCategory(cat, btn);
+                categoriesDiv.appendChild(btn);
+            });
+
+            updateQuestions();
+        }
+
+        function toggleCategory(cat, btn) {
+            if (selectedCategories.has(cat)) {
+                selectedCategories.delete(cat);
+                btn.classList.remove('selected');
+            } else {
+                selectedCategories.add(cat);
+                btn.classList.add('selected');
+            }
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            updateQuestions();
+            displayQuestion();
+        }
+
+        function updateQuestions() {
+            filteredQuestions = allData.sampleQuestions.filter(q =>
+                selectedCategories.has(q.category)
+            );
+        }
+
+        function displayQuestion() {
+            if (filteredQuestions.length === 0) {
+                document.getElementById('question-container').innerHTML =
+                    '<p style="text-align: center; color: #666; font-size: 1.1rem;">Please select at least one category!</p>';
+                return;
+            }
+
+            const q = filteredQuestions[currentQuestion];
+            const progressPercent = ((currentQuestion + 1) / filteredQuestions.length) * 100;
+            document.getElementById('progress').style.width = progressPercent + '%';
+            document.getElementById('score').textContent = `Score: ${score} / ${currentQuestion + (answered ? 1 : 0)}`;
+
+            let html = `
+                <div class="question-card">
+                    <div class="question-type">${q.type}</div>
+                    <h3 class="question-text">${q.question}</h3>
+            `;
+
+            if (q.choices) {
+                html += '<div class="choices">';
+                Object.entries(q.choices).forEach(([key, value]) => {
+                    const isCorrect = key === q.correctAnswer;
+                    const selected = answered && key === q.correctAnswer;
+                    let className = 'choice-btn';
+                    if (answered) {
+                        if (selected) className += ' correct';
+                    }
+                    html += `<button class="${className}" ${answered ? 'disabled' : ''}
+                        onclick="answerQuestion('${key}')">${key}) ${value}</button>`;
+                });
+                html += '</div>';
+            } else {
+                // Short Answer
+                if (!answered) {
+                    html += `
+                        <div class="short-answer-input">
+                            <input type="text" id="answer-input" placeholder="Type your answer..." />
+                            <button class="submit-btn" onclick="submitAnswer()">Submit Answer</button>
+                        </div>
+                    `;
+                }
+            }
+
+            if (answered) {
+                let isCorrect = false;
+                if (q.choices) {
+                    isCorrect = userAnswer === q.correctAnswer;
+                } else {
+                    // Short answer - compare case-insensitive
+                    const correctAns = q.correctAnswer.toUpperCase();
+                    const userAns = userAnswer.toUpperCase();
+                    isCorrect = userAns === correctAns || correctAns.includes(userAns);
+                }
+
+                html += `<div class="explanation ${isCorrect ? 'correct' : 'incorrect'}">
+                    <h4>${isCorrect ? '✅ Correct!' : '❌ Incorrect'}</h4>
+                    ${!q.choices && userAnswer ? `<p><strong>Your Answer:</strong> ${userAnswer}</p>` : ''}
+                    <p><strong>Correct Answer:</strong> ${q.correctAnswer}</p>
+                    <p><strong>Explanation:</strong> ${q.explanation || 'Check the learning guide for more info.'}</p>
+                    <p><strong>💡 Memory Tip:</strong> ${q.mnemonic || 'Create your own memory trick!'}</p>
+                </div>`;
+
+                if (currentQuestion < filteredQuestions.length - 1) {
+                    html += `<button class="next-btn" onclick="nextQuestion()">Next Question →</button>`;
+                } else {
+                    html += `<button class="next-btn" onclick="restartQuiz()">Restart Quiz</button>`;
+                }
+            }
+
+            html += '</div>';
+            document.getElementById('question-container').innerHTML = html;
+        }
+
+        function answerQuestion(answer) {
+            if (answered) return;
+            answered = true;
+            userAnswer = answer;
+            if (answer === filteredQuestions[currentQuestion].correctAnswer) {
+                score++;
+            }
+            displayQuestion();
+        }
+
+        function submitAnswer() {
+            const input = document.getElementById('answer-input');
+            if (!input.value.trim()) {
+                alert('Please enter an answer!');
+                return;
+            }
+            answered = true;
+            userAnswer = input.value.trim();
+            const correctAns = filteredQuestions[currentQuestion].correctAnswer.toUpperCase();
+            const userAns = userAnswer.toUpperCase();
+            if (userAns === correctAns || correctAns.includes(userAns)) {
+                score++;
+            }
+            displayQuestion();
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            answered = false;
+            displayQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            displayQuestion();
+        }
+
+        function initializeLearning() {
+            const guidesDiv = document.getElementById('learning-guides');
+
+            allData.metadata.categories.forEach((cat, idx) => {
+                const guide = allData.learningGuides[cat];
+                if (!guide) return;
+
+                const section = document.createElement('div');
+                section.className = 'guide-section';
+
+                const header = document.createElement('button');
+                header.className = 'guide-header';
+                header.textContent = cat;
+                header.onclick = () => toggleGuide(section);
+
+                const content = document.createElement('div');
+                content.className = 'guide-content';
+
+                let topicsHtml = `<p style="font-style: italic; color: #666; margin-bottom: 1rem;">${guide.description}</p>`;
+
+                guide.topics.forEach(topic => {
+                    topicsHtml += `
+                        <div class="topic">
+                            <button class="topic-header" onclick="toggleTopic(this)">▶ ${topic.name}</button>
+                            <div class="topic-content">
+                                <p>${topic.content}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                content.innerHTML = topicsHtml;
+                section.appendChild(header);
+                section.appendChild(content);
+                guidesDiv.appendChild(section);
+            });
+        }
+
+        function toggleGuide(section) {
+            section.querySelector('.guide-content').classList.toggle('active');
+        }
+
+        function toggleTopic(btn) {
+            btn.textContent = btn.textContent === '▶' ? '▼' : '▶';
+            btn.parentElement.querySelector('.topic-content').classList.toggle('active');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        loadData();
+    </script>
+</body>
+</html>
