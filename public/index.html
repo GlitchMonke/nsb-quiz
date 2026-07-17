@@ -209,6 +209,43 @@
             color: #7f1d1d;
         }
 
+        .short-answer-input {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .short-answer-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .short-answer-input input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
         .next-btn {
             width: 100%;
             padding: 0.75rem;
@@ -427,13 +464,33 @@
                         onclick="answerQuestion('${key}')">${key}) ${value}</button>`;
                 });
                 html += '</div>';
+            } else {
+                // Short Answer
+                if (!answered) {
+                    html += `
+                        <div class="short-answer-input">
+                            <input type="text" id="answer-input" placeholder="Type your answer..." />
+                            <button class="submit-btn" onclick="submitAnswer()">Submit Answer</button>
+                        </div>
+                    `;
+                }
             }
 
             if (answered) {
-                const isCorrect = true;
-                html += `<div class="explanation correct">
-                    <h4>✅ Correct!</h4>
-                    <p><strong>Answer:</strong> ${q.correctAnswer}</p>
+                let isCorrect = false;
+                if (q.choices) {
+                    isCorrect = userAnswer === q.correctAnswer;
+                } else {
+                    // Short answer - compare case-insensitive
+                    const correctAns = q.correctAnswer.toUpperCase();
+                    const userAns = userAnswer.toUpperCase();
+                    isCorrect = userAns === correctAns || correctAns.includes(userAns);
+                }
+
+                html += `<div class="explanation ${isCorrect ? 'correct' : 'incorrect'}">
+                    <h4>${isCorrect ? '✅ Correct!' : '❌ Incorrect'}</h4>
+                    ${!q.choices && userAnswer ? `<p><strong>Your Answer:</strong> ${userAnswer}</p>` : ''}
+                    <p><strong>Correct Answer:</strong> ${q.correctAnswer}</p>
                     <p><strong>Explanation:</strong> ${q.explanation || 'Check the learning guide for more info.'}</p>
                     <p><strong>💡 Memory Tip:</strong> ${q.mnemonic || 'Create your own memory trick!'}</p>
                 </div>`;
@@ -452,7 +509,24 @@
         function answerQuestion(answer) {
             if (answered) return;
             answered = true;
+            userAnswer = answer;
             if (answer === filteredQuestions[currentQuestion].correctAnswer) {
+                score++;
+            }
+            displayQuestion();
+        }
+
+        function submitAnswer() {
+            const input = document.getElementById('answer-input');
+            if (!input.value.trim()) {
+                alert('Please enter an answer!');
+                return;
+            }
+            answered = true;
+            userAnswer = input.value.trim();
+            const correctAns = filteredQuestions[currentQuestion].correctAnswer.toUpperCase();
+            const userAns = userAnswer.toUpperCase();
+            if (userAns === correctAns || correctAns.includes(userAns)) {
                 score++;
             }
             displayQuestion();
