@@ -1,0 +1,229 @@
+{
+  "metadata": {
+    "title": "NSB Middle School Quiz",
+    "description": "National Science Bowl questions for middle school students",
+    "total_questions": 171,
+    "categories": [
+      "Biology",
+      "Chemistry",
+      "Physics",
+      "Earth Science",
+      "General Science",
+      "Energy"
+    ]
+  },
+  "learningGuides": {
+    "Biology": {
+      "description": "The study of living organisms and their life processes",
+      "topics": [
+        {
+          "name": "Cell Structure",
+          "content": "The cell is the basic unit of life. Know the difference between prokaryotic (bacteria) and eukaryotic cells. Eukaryotic cells have a nucleus and organelles."
+        },
+        {
+          "name": "Photosynthesis & Respiration",
+          "content": "Photosynthesis converts light energy into chemical energy (glucose). Respiration breaks down glucose to release energy. The word equations: 6CO2 + 6H2O → C6H12O6 + 6O2 (photosynthesis) and C6H12O6 + 6O2 → 6CO2 + 6H2O (respiration)"
+        },
+        {
+          "name": "Genetics",
+          "content": "DNA contains genes that code for proteins. Dominant alleles are expressed over recessive ones. Punnett squares show how traits pass from parents to offspring."
+        },
+        {
+          "name": "Evolution",
+          "content": "Evolution is change in species over time. Natural selection favors traits that help survival. Species adapt to their environments."
+        }
+      ]
+    },
+    "Chemistry": {
+      "description": "The study of matter, atoms, molecules, and chemical reactions",
+      "topics": [
+        {
+          "name": "Atoms & Elements",
+          "content": "Elements are pure substances made of one type of atom. The periodic table organizes elements by atomic number and properties. Valence electrons determine how atoms bond."
+        },
+        {
+          "name": "Chemical Bonds",
+          "content": "Ionic bonds form between metals and nonmetals (electrons transfer). Covalent bonds form between nonmetals (electrons shared). Hydrogen bonds are weak bonds between molecules."
+        },
+        {
+          "name": "Acids & Bases",
+          "content": "Acids have pH < 7 and donate H+ ions. Bases have pH > 7 and accept H+ ions. pH 7 is neutral. Acids taste sour, bases taste bitter and feel slippery."
+        },
+        {
+          "name": "Chemical Reactions",
+          "content": "In chemical reactions, atoms rearrange to form new substances. Reactants are what you start with; products are what you make. Balance equations so the same number of each atom appears on both sides."
+        }
+      ]
+    },
+    "Physics": {
+      "description": "The study of matter, energy, and forces",
+      "topics": [
+        {
+          "name": "Forces & Motion",
+          "content": "Newton's First Law: Objects at rest stay at rest; objects in motion stay in motion unless acted on by a force. Newton's Second Law: F = ma (Force = mass × acceleration). Newton's Third Law: For every action, there's an equal and opposite reaction."
+        },
+        {
+          "name": "Energy",
+          "content": "Energy can be kinetic (motion) or potential (stored). Energy cannot be created or destroyed, only transformed. Power = Energy / Time."
+        },
+        {
+          "name": "Waves",
+          "content": "Waves transfer energy without moving matter. Wavelength × Frequency = Speed. Amplitude is the height of a wave. Sound and light are both waves."
+        },
+        {
+          "name": "Electricity & Magnetism",
+          "content": "Electric current is the flow of electrons. Voltage is the electric potential difference. Resistance opposes current flow (Ohm's Law: V = IR). Magnetic fields are created by moving charges."
+        }
+      ]
+    },
+    "Earth Science": {
+      "description": "The study of Earth, weather, oceans, and rocks",
+      "topics": [
+        {
+          "name": "Plate Tectonics",
+          "content": "Earth's crust is divided into tectonic plates that move. Convection currents in the mantle drive plate movement. Convergent boundaries (collide), divergent boundaries (separate), and transform boundaries (slide past)."
+        },
+        {
+          "name": "Rocks & Minerals",
+          "content": "Igneous rocks form from cooling lava. Sedimentary rocks form from compressed sediment. Metamorphic rocks form under heat and pressure. The rock cycle shows how rocks change forms."
+        },
+        {
+          "name": "Atmosphere & Weather",
+          "content": "The atmosphere has layers: troposphere (weather), stratosphere (ozone), mesosphere, thermosphere. Air pressure and temperature differences create wind and storms."
+        },
+        {
+          "name": "Oceans",
+          "content": "Oceans cover 71% of Earth. Ocean currents transport heat around the globe. Salinity, temperature, and density affect water movement. The deepest ocean trenches are in the Pacific."
+        }
+      ]
+    },
+    "General Science": {
+      "description": "Broad science concepts and interdisciplinary topics",
+      "topics": [
+        {
+          "name": "Scientific Method",
+          "content": "1. Ask a question. 2. Research. 3. Form a hypothesis. 4. Design an experiment. 5. Collect data. 6. Analyze results. 7. Draw conclusions."
+        },
+        {
+          "name": "Measurements & Units",
+          "content": "SI units are the standard: meters (length), kilograms (mass), seconds (time), amperes (current), Kelvin (temperature), moles (amount)."
+        },
+        {
+          "name": "Classification of Life",
+          "content": "Kingdom → Phylum → Class → Order → Family → Genus → Species. All organisms have these categories."
+        },
+        {
+          "name": "Space & Astronomy",
+          "content": "The Sun is a star. Planets orbit the Sun. Earth orbits every 365 days. The Moon orbits Earth every 27 days. Stars are distant suns."
+        }
+      ]
+    },
+    "Energy": {
+      "description": "Energy sources, transformations, and sustainable energy",
+      "topics": [
+        {
+          "name": "Energy Sources",
+          "content": "Fossil fuels (coal, oil, natural gas) come from ancient organisms. Renewable sources: solar (sun), wind, hydroelectric (water), geothermal (Earth's heat), biomass. Nuclear energy comes from splitting atoms."
+        },
+        {
+          "name": "Energy Transformation",
+          "content": "Chemical → Thermal (burning). Thermal → Mechanical (steam engine). Mechanical → Electrical (generator). Electrical → Light (bulb). Energy is always conserved."
+        },
+        {
+          "name": "Renewable vs. Nonrenewable",
+          "content": "Renewable: can be replenished (solar, wind, water). Nonrenewable: limited supply, will run out (fossil fuels, uranium). Renewable energy is cleaner and sustainable."
+        },
+        {
+          "name": "Energy Efficiency",
+          "content": "Most energy conversions lose some energy as heat. Efficient systems waste less energy. Improving efficiency reduces fuel needed and pollution."
+        }
+      ]
+    }
+  },
+  "sampleQuestions": [
+    {
+      "id": "bio_001",
+      "category": "Biology",
+      "type": "Multiple Choice",
+      "question": "In mammals, what teeth are evolved primarily to function in gripping and tearing?",
+      "choices": {
+        "W": "Incisors",
+        "X": "Canines",
+        "Y": "Molars",
+        "Z": "Wisdom teeth"
+      },
+      "correctAnswer": "X",
+      "explanation": "Canines (or canine teeth) are the pointed teeth designed for tearing and gripping food. Incisors are flat and used for cutting. Molars are flat and used for grinding.",
+      "mnemonic": "Canines = Cutting/tearing. Think 'K-9' police dogs use their canines to bite and grip suspects."
+    },
+    {
+      "id": "chem_001",
+      "category": "Chemistry",
+      "type": "Multiple Choice",
+      "question": "Which of the following best describes a covalent bond?",
+      "choices": {
+        "W": "Electrons are transferred from one atom to another",
+        "X": "Electrons are shared between atoms",
+        "Y": "Atoms are held together by electrostatic attraction",
+        "Z": "Atoms are held together by strong nuclear force"
+      },
+      "correctAnswer": "X",
+      "explanation": "A covalent bond occurs when two atoms share electrons. This is different from an ionic bond where electrons are transferred. Covalent bonds typically occur between nonmetals.",
+      "mnemonic": "Covalent = Cooperative bond (atoms share electrons to cooperate and become stable)"
+    },
+    {
+      "id": "phys_001",
+      "category": "Physics",
+      "type": "Multiple Choice",
+      "question": "Which of the following best explains why door knobs are located on the edge of the door away from the door's hinges?",
+      "choices": {
+        "W": "To increase the door's mass",
+        "X": "To increase the door's inertia",
+        "Y": "To increase the applied torque",
+        "Z": "To decrease the door's inertia"
+      },
+      "correctAnswer": "Y",
+      "explanation": "Torque (rotational force) = force × distance from the pivot point. The farther from the hinges you apply force, the more torque you create, making the door easier to open.",
+      "mnemonic": "Torque = distance matters. A doorknob far from hinges makes opening easier. Think of a long wrench being easier to turn a bolt than a short one."
+    },
+    {
+      "id": "earth_001",
+      "category": "Earth Science",
+      "type": "Multiple Choice",
+      "question": "The source of energy for the movements of crustal plates is currently thought to be the result of:",
+      "choices": {
+        "W": "Tidal motion that produces a net westward movement of landmasses",
+        "X": "The pulling apart of the poles resulting from the Earth's rotation",
+        "Y": "Convection currents produced within the mantle",
+        "Z": "Remnant magnetism"
+      },
+      "correctAnswer": "Y",
+      "explanation": "Convection currents in the hot mantle below the crust drive plate tectonics. Hot material rises, cools, and sinks in a continuous cycle that pushes plates around.",
+      "mnemonic": "Mantle Convection moves plates. Think of boiling water—hot water rises and pushes things around on the surface."
+    },
+    {
+      "id": "gen_001",
+      "category": "General Science",
+      "type": "Short Answer",
+      "question": "What is the common name for the dinosaur from the Cretaceous Period whose name in Greek means 'three horned face'?",
+      "correctAnswer": "Triceratops",
+      "explanation": "Tri- = three, cerat- = horn, -ops = face. Triceratops has three horns and a bony frill on its head. It was one of the last dinosaurs before extinction.",
+      "mnemonic": "TRI-cerat-OPS = THREE horn FACE"
+    },
+    {
+      "id": "energy_001",
+      "category": "Energy",
+      "type": "Multiple Choice",
+      "question": "Which of the following is NOT a renewable energy source?",
+      "choices": {
+        "W": "Solar energy",
+        "X": "Wind energy",
+        "Y": "Natural gas",
+        "Z": "Hydroelectric energy"
+      },
+      "correctAnswer": "Y",
+      "explanation": "Natural gas is a fossil fuel formed from ancient organisms millions of years ago. Once burned, it's gone. Solar, wind, and hydroelectric energy come from natural processes that continue to occur.",
+      "mnemonic": "Renewable = Nature replenishes it. Natural gas doesn't naturally replenish—it took millions of years to form."
+    }
+  ]
+}
